@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
     price: 3499,
     mrp: 4999,
     variants: { sizes: UK_SIZES, colours: ['Tomato Red', 'Bone White'] },
-    image: img('1542291026-7eec264c27ff'),
+    image: img('1658043521416-3b0362b7e4d6'),
   },
   {
     id: 'vc-paceline-77',
@@ -52,7 +52,7 @@ export const PRODUCTS: Product[] = [
     price: 4299,
     mrp: 5499,
     variants: { sizes: UK_SIZES, colours: ['Grey Suede', 'Navy'] },
-    image: img('1549298916-b41d501d3772'),
+    image: img('1584369662616-c024e16f2ae9'),
   },
   {
     id: 'oc-court-classic',
@@ -62,7 +62,7 @@ export const PRODUCTS: Product[] = [
     price: 2799,
     mrp: 3999,
     variants: { sizes: UK_SIZES, colours: ['Chalk', 'Chalk / Green'] },
-    image: img('1600269452121-4f2416e55c28'),
+    image: img('1727061180303-d91cdeca6f9c'),
   },
   {
     id: 'ar-skyline-hi',
@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
     price: 5999,
     mrp: 7499,
     variants: { sizes: UK_SIZES, colours: ['Black / White', 'Varsity Red'] },
-    image: img('1597045566677-8cf032ed6634'),
+    image: img('1562105962-2fbaaf107fe3'),
   },
   {
     id: 'tc-easy-rider',
@@ -82,7 +82,7 @@ export const PRODUCTS: Product[] = [
     price: 1899,
     mrp: 2499,
     variants: { sizes: UK_SIZES, colours: ['Checkerboard', 'Off Black'] },
-    image: img('1525966222134-fcfa99b8ae77'),
+    image: img('1631087606988-a6be38fccaf6'),
   },
   {
     id: 'kb-marathon-og',
@@ -92,7 +92,7 @@ export const PRODUCTS: Product[] = [
     price: 6499,
     mrp: 8999,
     variants: { sizes: UK_SIZES, colours: ['Sail / Orange', 'Triple Black'] },
-    image: img('1606107557195-0e29a4b5b4aa'),
+    image: img('1616995794934-357fdf495fd1'),
   },
   {
     id: 'ar-ballroom-hi',
@@ -102,7 +102,7 @@ export const PRODUCTS: Product[] = [
     price: 4799,
     mrp: 5999,
     variants: { sizes: UK_SIZES, colours: ['Cream Canvas', 'Washed Black'] },
-    image: img('1607522370275-f14206abe5d3'),
+    image: img('1616466583731-6cfe6d117b1b'),
   },
   {
     id: 'oc-terrace-gum',
@@ -112,7 +112,7 @@ export const PRODUCTS: Product[] = [
     price: 3299,
     mrp: 3999,
     variants: { sizes: UK_SIZES, colours: ['White / Gum', 'Forest / Gum'] },
-    image: img('1600185365926-3a2ce3cdb9eb'),
+    image: img('1620989928625-08536e746255'),
   },
   {
     id: 'vc-sunday-jogger',
@@ -122,7 +122,7 @@ export const PRODUCTS: Product[] = [
     price: 2499,
     mrp: 4499,
     variants: { sizes: UK_SIZES, colours: ['Sky Blue', 'Lilac'] },
-    image: img('1595950653106-6c9ebd614d3a'),
+    image: img('1560769629-975ec94e6a86'),
   },
   {
     id: 'tc-checker-slip',
@@ -132,7 +132,7 @@ export const PRODUCTS: Product[] = [
     price: 2299,
     mrp: 2999,
     variants: { sizes: UK_SIZES, colours: ['Black / White', 'Mustard'] },
-    image: img('1560769629-975ec94e6a86'),
+    image: img('1598342990854-b3f9742c9e49'),
   },
   {
     id: 'ar-hardwood-hi',
@@ -142,7 +142,7 @@ export const PRODUCTS: Product[] = [
     price: 8499,
     mrp: 10999,
     variants: { sizes: UK_SIZES, colours: ['Royal / White', 'Bred'] },
-    image: img('1600185365483-26d7a4cc7519'),
+    image: img('1645165113570-1f6ea64bee3e'),
   },
   {
     id: 'oc-lobby-lo',
@@ -152,7 +152,7 @@ export const PRODUCTS: Product[] = [
     price: 3999,
     mrp: 4299,
     variants: { sizes: UK_SIZES, colours: ['Triple White', 'Bone'] },
-    image: img('1608231387042-66d1773070a5'),
+    image: img('1586556694812-fdae68467216'),
   },
   {
     id: 'kb-waffle-trainer',
@@ -162,7 +162,7 @@ export const PRODUCTS: Product[] = [
     price: 5299,
     mrp: 6999,
     variants: { sizes: UK_SIZES, colours: ['Orange / Blue', 'Sand'] },
-    image: img('1491553895911-0055eca6402d'),
+    image: img('1584609226397-de5612afdfea'),
   },
   {
     id: 'tc-loafer-deck',
@@ -172,7 +172,7 @@ export const PRODUCTS: Product[] = [
     price: 1499,
     mrp: 1999,
     variants: { sizes: UK_SIZES, colours: ['Denim', 'Olive'] },
-    image: img('1512374382149-233c42b6a83b'),
+    image: img('1565953198075-db265882ee68'),
   },
   {
     // Deliberately under ₹999, so the ₹49 delivery fee can actually be seen in the bag.
@@ -183,7 +183,7 @@ export const PRODUCTS: Product[] = [
     price: 799,
     mrp: 1299,
     variants: { sizes: UK_SIZES, colours: ['Natural', 'Charcoal'] },
-    image: img('1514989940723-e8e51635b782'),
+    image: img('1649920566440-eb5678255340'),
   },
 ]
 
