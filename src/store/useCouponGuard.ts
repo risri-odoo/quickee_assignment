@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useBagStore, useBagTotals } from './bagStore'
-import { showToast } from './toastStore'
+import { COUPON_REMOVED_TOAST, showToast } from './toastStore'
 
 /**
  * Drops the applied coupon as soon as it stops being valid, and says why.
@@ -18,7 +18,10 @@ export function useCouponGuard() {
   useEffect(() => {
     if (couponCode && coupon && !coupon.ok) {
       removeCoupon()
-      showToast(`Coupon ${couponCode} removed. ${coupon.reason}`, { durationMs: 5000 })
+      showToast(`Coupon ${couponCode} removed. ${coupon.reason}`, {
+        durationMs: 5000,
+        key: COUPON_REMOVED_TOAST,
+      })
     }
   }, [couponCode, coupon, removeCoupon])
 }

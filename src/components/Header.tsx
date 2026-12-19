@@ -8,7 +8,7 @@ export function Header() {
   const bagLabel = `Bag, ${count} ${count === 1 ? 'item' : 'items'}`
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ink bg-cream">
+    <header className="sticky top-0 z-30 print:hidden border-b-2 border-ink bg-cream">
       {/* Promo strip. The threshold comes from the store so the copy can't drift from the rule. */}
       <p className="bg-ink px-4 py-1.5 text-center text-[11px] font-bold uppercase tracking-wide text-cream sm:text-xs sm:tracking-widest">
         Free delivery over {formatINR(FREE_DELIVERY_THRESHOLD)} · 7-day returns

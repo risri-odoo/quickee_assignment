@@ -40,6 +40,13 @@ export type BagTotals = {
   payable: number // the final amount to pay
 }
 
+// The numbers a receipt needs. Checkout and Success use this smaller shape, and an
+// order snapshot stores it, so the receipt looks the same everywhere.
+export type ReceiptTotals = Pick<
+  BagTotals,
+  'itemCount' | 'totalMRP' | 'discount' | 'couponDiscount' | 'delivery' | 'payable'
+>
+
 type BagState = {
   items: BagItem[]
   couponCode: string | null // only the CODE is stored; its rules live in data/coupons.ts
@@ -50,6 +57,7 @@ type BagState = {
   changeVariant: (lineId: string, variant: Variant) => void
   applyCoupon: (code: string) => void
   removeCoupon: () => void
+  clear: () => void // empties the bag and drops the coupon (after an order is placed)
 }
 
 // ---------------------------------------------------------------------------
@@ -216,6 +224,7 @@ export const useBagStore = create<BagState>()(
       // The Coupons page checks the coupon with evaluateCoupon() before calling this.
       applyCoupon: (code) => set({ couponCode: code }),
       removeCoupon: () => set({ couponCode: null }),
+      clear: () => set({ items: [], couponCode: null }),
     }),
     {
       name: 'kickback-bag', // localStorage key

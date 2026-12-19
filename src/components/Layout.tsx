@@ -1,4 +1,5 @@
-import { Outlet } from 'react-router'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
 import { useCouponGuard } from '../store/useCouponGuard'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -8,6 +9,13 @@ import { Toaster } from './Toaster'
 export function Layout() {
   // Lives here (not on the Bag page) so a coupon is checked whichever screen is open.
   useCouponGuard()
+
+  // Start each new screen at the top. <BrowserRouter> keeps the old scroll position,
+  // so without this Checkout would open halfway down if the Bag page was scrolled.
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col">

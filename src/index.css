@@ -31,6 +31,15 @@
     color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-tap-highlight-color: transparent;
+    /* When the browser scrolls a focused field into view (e.g. on Tab), keep it clear of
+       the sticky header at the top and the fixed footer + sticky bars at the bottom. */
+    scroll-padding-top: 7rem;
+    scroll-padding-bottom: 12rem;
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 4rem; /* desktop has only the 40px footer at the bottom */
+    }
   }
 
   /* One focus style for the whole app: thick, high-contrast, only for keyboard users. */
@@ -127,5 +136,33 @@
 @media (min-width: 768px) {
   .animate-sheet {
     animation: pop-in 140ms ease-out;
+  }
+}
+
+/* Success checkmark: the circle's outline draws itself, then the tick.
+   stroke-dasharray makes the outline one long dash; animating stroke-dashoffset
+   from "fully hidden" to 0 reveals it like a pen stroke. */
+.check-circle {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: draw 0.6s ease-out forwards;
+}
+.check-mark {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 0.35s 0.55s ease-out forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Reduced motion: skip the drawing (the global rule shortens durations but not
+   delays), and show the finished checkmark straight away. */
+@media (prefers-reduced-motion: reduce) {
+  .check-circle,
+  .check-mark {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

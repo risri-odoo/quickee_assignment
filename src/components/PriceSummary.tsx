@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { formatINR } from '../lib/format'
-import { DELIVERY_FEE, type BagTotals } from '../store/bagStore'
+import type { BagTotals } from '../store/bagStore'
+import { PriceBreakdown } from './PriceBreakdown'
 
 type Props = {
   totals: BagTotals
@@ -57,31 +57,7 @@ export function PriceSummary({ totals, couponCode, onRemoveCoupon }: Props) {
         </span>
       </h2>
 
-      {/* A <dl> is the right element for label/value pairs. tabular-nums makes
-          every digit the same width, so the rupee columns line up like a receipt. */}
-      <dl className="flex flex-col gap-2 text-sm tabular-nums">
-        <Row label="Total MRP">{formatINR(totals.totalMRP)}</Row>
-        <Row label="Discount on MRP">−{formatINR(totals.discount)}</Row>
-        <Row label="Coupon discount">
-          {hasCoupon ? `−${formatINR(totals.couponDiscount)}` : '—'}
-        </Row>
-        <Row label="Delivery fee">
-          {totals.delivery === 0 ? (
-            <>
-              <s className="mr-1.5 text-muted">
-                <span className="sr-only">was </span>
-                {formatINR(DELIVERY_FEE)}
-              </s>
-              <strong>FREE</strong>
-            </>
-          ) : (
-            formatINR(totals.delivery)
-          )}
-        </Row>
-        <Row label="Amount payable" strong>
-          {formatINR(totals.payable)}
-        </Row>
-      </dl>
+      <PriceBreakdown totals={totals} couponCode={couponCode} />
 
       {totals.savings > 0 && (
         <p className="-rotate-1 border-2 border-ink bg-tomato px-3 py-2 text-center font-bold shadow-hard-sm">
@@ -93,23 +69,5 @@ export function PriceSummary({ totals, couponCode, onRemoveCoupon }: Props) {
         Proceed to checkout
       </Link>
     </section>
-  )
-}
-
-// One receipt line: label, dotted leader, right-aligned amount.
-function Row({ label, strong, children }: { label: string; strong?: boolean; children: ReactNode }) {
-  return (
-    // The total row gets the dashed "tear line" above it. (A separate divider element
-    // isn't allowed inside a <dl>, so it's a border on this row instead.)
-    <div
-      className={`flex items-baseline gap-2 ${strong ? 'mt-1 border-t-2 border-dashed border-ink pt-3 text-base font-bold' : ''}`}
-    >
-      {/* The dotted leader sits inside <dt>: a <dl> row may only contain <dt> and <dd>. */}
-      <dt className="flex flex-1 items-baseline gap-2">
-        <span className="shrink-0">{label}</span>
-        <span aria-hidden="true" className="flex-1 border-b-2 border-dotted border-ink/30" />
-      </dt>
-      <dd className="shrink-0 text-right">{children}</dd>
-    </div>
   )
 }

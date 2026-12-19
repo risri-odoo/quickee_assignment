@@ -1,20 +1,24 @@
+import { useLocation } from 'react-router'
 import { useToastStore } from '../store/toastStore'
 
 /**
  * Renders toasts from the toast store. Mounted once, in Layout.
- * Position: bottom of the screen like a snackbar. On mobile it sits higher (bottom-28)
- * to clear both the footer and the Bag page's sticky checkout bar.
+ * Position: bottom of the screen like a snackbar. On mobile it sits above the footer
+ * and the page's sticky bar: bottom-28 clears the Bag bar, bottom-48 the taller
+ * Checkout bar (which has the summary row and the Pay button).
  */
 export function Toaster() {
   const toasts = useToastStore((s) => s.toasts)
   const dismiss = useToastStore((s) => s.dismiss)
+  const { pathname } = useLocation()
+  const mobileOffset = pathname === '/checkout' ? 'bottom-48' : 'bottom-28'
 
   return (
     // role="status" is an aria-live region: screen readers read new toasts aloud.
     // It is always in the DOM, because live regions added later are often missed.
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-28 z-55 flex flex-col items-center gap-2 px-4 lg:bottom-14"
+      className={`pointer-events-none fixed inset-x-0 z-55 flex flex-col items-center gap-2 px-4 lg:bottom-14 print:hidden ${mobileOffset}`}
     >
       {toasts.map((t) => (
         <div

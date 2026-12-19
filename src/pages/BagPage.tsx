@@ -6,7 +6,7 @@ import { PriceSummary } from '../components/PriceSummary'
 import type { Variant } from '../data/products'
 import { formatINR } from '../lib/format'
 import { makeLineId, useBagStore, useBagTotals, type BagItem } from '../store/bagStore'
-import { showToast } from '../store/toastStore'
+import { COUPON_REMOVED_TOAST, dismissToastByKey, showToast } from '../store/toastStore'
 
 const UNDO_WINDOW_MS = 5000
 
@@ -46,7 +46,11 @@ export function BagPage() {
         onClick: () => {
           restore(item, index)
           // Only re-apply if nothing else was applied meanwhile. The guard re-checks it anyway.
-          if (couponBefore && useBagStore.getState().couponCode === null) applyCoupon(couponBefore)
+          if (couponBefore && useBagStore.getState().couponCode === null) {
+            applyCoupon(couponBefore)
+            // The coupon is back, so the "coupon removed" message is no longer true.
+            dismissToastByKey(COUPON_REMOVED_TOAST)
+          }
         },
       },
     })
