@@ -79,3 +79,13 @@ export function TicketIcon(props: IconProps) {
     </Icon>
   )
 }
+
+// Fallback for a product photo that fails to load: a simple sneaker side view.
+export function ShoeIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M2.5 17.5V9l4 1.5 2-3.5 3 3.5c2.5 1.5 6 1.5 8.5 3.5 1 .8 1.5 2 1.5 3.5H2.5Z" />
+      <path d="M2.5 17.5h19M9 10.5l1.5-1.5M11 12l1.5-1.5" />
+    </Icon>
+  )
+}

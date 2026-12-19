@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { discountPercent, type Product, type Variant } from '../data/products'
 import { formatINR } from '../lib/format'
 import { VariantPicker } from './VariantPicker'
+import { ProductImage } from './ProductImage'
 
 type Props = {
   product: Product
@@ -35,20 +36,20 @@ export function ProductCard({ product, isPickerOpen, onOpenPicker, onClosePicker
     // either would create a stacking context and trap the popover under the backdrop.
     <article className="group relative flex flex-col border-2 border-ink bg-paper shadow-hard transition-shadow hover:shadow-hard-lg">
       <div className="relative aspect-square overflow-hidden border-b-2 border-ink bg-cream">
-        <img
+        <ProductImage
           src={product.image}
           alt={`${product.brand} ${product.name}`}
-          loading="lazy"
-          width={600}
-          height={600}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          lazy
+          showLabel
+          className="h-full w-full"
+          imgClassName="transition-transform duration-300 group-hover:scale-105"
         />
         {off > 0 && <span className="stamp absolute top-2 left-2">{off}% OFF</span>}
       </div>
 
       <div className="flex flex-1 flex-col gap-1 p-3">
         <p className="t-label text-muted">{product.brand}</p>
-        <h3 className="t-item">{product.name}</h3>
+        <h3 className="t-item line-clamp-2">{product.name}</h3>
 
         <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1">
           <span className="text-lg font-bold">{formatINR(product.price)}</span>

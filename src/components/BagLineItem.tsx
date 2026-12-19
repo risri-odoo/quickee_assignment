@@ -4,6 +4,7 @@ import { formatINR } from '../lib/format'
 import { MAX_QTY_PER_LINE, MIN_QTY_PER_LINE, type BagLine } from '../store/bagStore'
 import { QuantityStepper } from './QuantityStepper'
 import { VariantPicker } from './VariantPicker'
+import { ProductImage } from './ProductImage'
 
 type Props = {
   line: BagLine // item + product + line totals, all from computeTotals()
@@ -30,12 +31,10 @@ export function BagLineItem(props: Props) {
   return (
     // No transform / z-index on this <li>, so the picker can sit above other lines.
     <li className="grid grid-cols-[88px_1fr] gap-3 border-2 border-ink bg-paper p-3 shadow-hard sm:grid-cols-[120px_1fr] sm:gap-4">
-      <img
+      <ProductImage
         src={product.image}
         alt=""
-        width={120}
-        height={120}
-        className="aspect-square w-full border-2 border-ink object-cover"
+        className="aspect-square w-full border-2 border-ink"
       />
 
       <div className="flex min-w-0 flex-col gap-2">

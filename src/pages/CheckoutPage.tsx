@@ -18,6 +18,7 @@ import { useBagStore, useBagTotals, type BagTotals } from '../store/bagStore'
 import { useCheckoutStore, useSelectedAddress } from '../store/checkoutStore'
 import { useOrderStore } from '../store/orderStore'
 import { usePageTitle } from '../lib/usePageTitle'
+import { ProductImage } from '../components/ProductImage'
 
 type Status = 'idle' | 'processing'
 
@@ -232,12 +233,10 @@ function ItemsList({ totals }: { totals: BagTotals }) {
     <ul className="flex max-h-56 flex-col gap-3 overflow-y-auto">
       {totals.lines.map(({ item, product, lineTotal }) => (
         <li key={item.lineId} className="flex items-center gap-3 text-sm">
-          <img
+          <ProductImage
             src={product.image}
             alt=""
-            width={48}
-            height={48}
-            className="size-12 shrink-0 border-2 border-ink object-cover"
+            className="size-12 shrink-0 border-2 border-ink"
           />
           <div className="min-w-0 flex-1">
             <p className="truncate font-bold">{product.name}</p>

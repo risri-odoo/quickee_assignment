@@ -7,6 +7,7 @@ import { buildReceiptText, downloadTextFile } from '../lib/receipt'
 import { useBagStore } from '../store/bagStore'
 import { useOrderStore } from '../store/orderStore'
 import { usePageTitle } from '../lib/usePageTitle'
+import { ProductImage } from '../components/ProductImage'
 
 export function SuccessPage() {
   const navigate = useNavigate()
@@ -84,12 +85,10 @@ export function SuccessPage() {
               key={`${line.productId}-${line.size}-${line.colour}`}
               className="flex items-center gap-3 text-sm"
             >
-              <img
+              <ProductImage
                 src={line.image}
                 alt=""
-                width={48}
-                height={48}
-                className="size-12 shrink-0 border-2 border-ink object-cover"
+                className="size-12 shrink-0 border-2 border-ink"
               />
               <div className="min-w-0 flex-1">
                 <p className="font-bold">{line.name}</p>
