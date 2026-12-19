@@ -5,6 +5,7 @@ import { ProductCardSkeleton } from '../components/ProductCardSkeleton'
 import { discountPercent, type Product, type Variant } from '../data/products'
 import { fetchProducts } from '../lib/fakeApi'
 import { useBagStore } from '../store/bagStore'
+import { showToast } from '../store/toastStore'
 
 const SKELETON_COUNT = 8
 
@@ -16,7 +17,6 @@ export function ProductListPage() {
   const [sort, setSort] = useState<SortKey>('featured')
   // Only one picker open at a time, so the page (not each card) owns which one it is.
   const [pickerFor, setPickerFor] = useState<string | null>(null)
-  const [toast, setToast] = useState<string | null>(null)
 
   // Select just the action. Actions never change, so this never causes a re-render.
   const addToBag = useBagStore((s) => s.add)
@@ -31,13 +31,6 @@ export function ProductListPage() {
       cancelled = true
     }
   }, [])
-
-  // Hide the "added" message after a moment.
-  useEffect(() => {
-    if (!toast) return
-    const timer = setTimeout(() => setToast(null), 2500)
-    return () => clearTimeout(timer)
-  }, [toast])
 
   // Filter first, then sort. Derived from state on render, so there is no second copy to keep in sync.
   const visible = useMemo(() => {
@@ -61,7 +54,7 @@ export function ProductListPage() {
   const handleAdd = (product: Product, variant: Variant) => {
     addToBag(product.id, variant)
     setPickerFor(null)
-    setToast(`Added ${product.name} (${variant.size}, ${variant.colour}) to your bag`)
+    showToast(`Added ${product.name} (${variant.size}, ${variant.colour}) to your bag`)
   }
 
   const isLoading = products === null
@@ -117,18 +110,6 @@ export function ProductListPage() {
           ))}
         </ul>
       )}
-
-      {/* Always in the DOM so screen readers pick up the change. Sits above the fixed footer. */}
-      <div
-        role="status"
-        className="pointer-events-none fixed inset-x-0 bottom-14 z-50 flex justify-center px-4"
-      >
-        {toast && (
-          <p className="animate-sheet border-2 border-ink bg-paper px-4 py-3 text-sm font-bold shadow-hard">
-            ✓ {toast}
-          </p>
-        )}
-      </div>
     </>
   )
 }

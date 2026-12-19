@@ -13,3 +13,12 @@ const inrFormatter = new Intl.NumberFormat('en-IN', {
 export function formatINR(amount: number): string {
   return inrFormatter.format(amount)
 }
+
+const shortDateFormatter = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short' })
+
+/** formatShortDate('2026-12-12') -> "12 Dec" */
+export function formatShortDate(isoDate: string): string {
+  // `T00:00:00` without "Z" parses as local midnight. A bare '2026-12-12' would parse
+  // as UTC midnight, which is the previous day in timezones west of UTC.
+  return shortDateFormatter.format(new Date(`${isoDate}T00:00:00`))
+}

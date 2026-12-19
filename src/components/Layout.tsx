@@ -1,9 +1,14 @@
 import { Outlet } from 'react-router'
+import { useCouponGuard } from '../store/useCouponGuard'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { Toaster } from './Toaster'
 
 // The frame shared by every screen. <Outlet /> is where the current route's page renders.
 export function Layout() {
+  // Lives here (not on the Bag page) so a coupon is checked whichever screen is open.
+  useCouponGuard()
+
   return (
     <div className="flex min-h-dvh flex-col">
       {/* Lets keyboard users jump past the header. Hidden until it gets focus. */}
@@ -18,6 +23,7 @@ export function Layout() {
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-16">
         <Outlet />
       </main>
+      <Toaster />
       <Footer />
     </div>
   )

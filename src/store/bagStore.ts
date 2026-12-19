@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { getProductById, type Variant } from '../data/products'
+import { evaluateCoupon, findCoupon, type CouponResult } from '../data/coupons'
+import { getProductById, type Product, type Variant } from '../data/products'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -17,46 +18,74 @@ export type BagItem = {
   qty: number
 }
 
+// A bag line joined with its product and its line totals, ready to display.
+export type BagLine = {
+  item: BagItem
+  product: Product
+  lineTotal: number // price x qty
+  lineMRP: number // mrp x qty
+}
+
 export type BagTotals = {
+  lines: BagLine[]
   itemCount: number // number of pairs, i.e. sum of qty
   totalMRP: number // sum of MRP x qty
   discount: number // savings from MRP to selling price
   subtotal: number // totalMRP - discount (what the products cost)
+  coupon: CouponResult | null // null = no coupon applied
   couponDiscount: number
   delivery: number
+  amountForFreeDelivery: number // how much more to add for free delivery (0 if already free)
+  savings: number // discount + couponDiscount, for "You're saving ₹X"
   payable: number // the final amount to pay
 }
 
 type BagState = {
   items: BagItem[]
-  couponCode: string | null // used by the Coupons screen later
+  couponCode: string | null // only the CODE is stored; its rules live in data/coupons.ts
   add: (productId: string, variant: Variant) => void
   remove: (lineId: string) => void
+  restore: (item: BagItem, index: number) => void // used by "Undo" after remove
   updateQty: (lineId: string, qty: number) => void
   changeVariant: (lineId: string, variant: Variant) => void
+  applyCoupon: (code: string) => void
+  removeCoupon: () => void
 }
 
 // ---------------------------------------------------------------------------
 // Rules (kept as named constants so they are easy to find and change)
 // ---------------------------------------------------------------------------
 
+export const MIN_QTY_PER_LINE = 1
 export const MAX_QTY_PER_LINE = 10
 export const FREE_DELIVERY_THRESHOLD = 999
 export const DELIVERY_FEE = 49
 
 // Same product in the same size and colour = same line. Adding it again bumps qty.
-function makeLineId(productId: string, variant: Variant): string {
+export function makeLineId(productId: string, variant: Variant): string {
   return `${productId}__${variant.size}__${variant.colour}`
 }
 
-const clampQty = (qty: number) => Math.min(MAX_QTY_PER_LINE, Math.max(1, Math.floor(qty)))
+const clampQty = (qty: number) =>
+  Math.min(MAX_QTY_PER_LINE, Math.max(MIN_QTY_PER_LINE, Math.floor(qty)))
+
+/** ₹0 at or above ₹999 (and for an empty bag), otherwise ₹49. */
+export function deliveryFee(subtotal: number): number {
+  if (subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD) return 0
+  return DELIVERY_FEE
+}
 
 // ---------------------------------------------------------------------------
 // Totals: the ONLY place money is calculated.
-// A pure function: give it items, get numbers back. No React, so easy to test.
+// A pure function: give it items, a coupon code and the time, get numbers back.
 // ---------------------------------------------------------------------------
 
-export function computeTotals(items: BagItem[]): BagTotals {
+export function computeTotals(
+  items: BagItem[],
+  couponCode: string | null,
+  now: Date = new Date(),
+): BagTotals {
+  const lines: BagLine[] = []
   let itemCount = 0
   let totalMRP = 0
   let subtotal = 0
@@ -64,18 +93,48 @@ export function computeTotals(items: BagItem[]): BagTotals {
   for (const item of items) {
     const product = getProductById(item.productId)
     if (!product) continue // product removed from catalogue: ignore that line
+    const lineTotal = product.price * item.qty
+    const lineMRP = product.mrp * item.qty
+    lines.push({ item, product, lineTotal, lineMRP })
     itemCount += item.qty
-    totalMRP += product.mrp * item.qty
-    subtotal += product.price * item.qty
+    totalMRP += lineMRP
+    subtotal += lineTotal
   }
 
   const discount = totalMRP - subtotal
-  const couponDiscount = 0 // the Coupons screen will compute this
-  // Free delivery is judged on the product subtotal. An empty bag pays nothing.
-  const delivery = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE
+
+  // The coupon works on the price after product discounts (the subtotal).
+  // An unknown code (e.g. a coupon deleted from the list) counts as invalid.
+  let coupon: CouponResult | null = null
+  if (couponCode) {
+    const found = findCoupon(couponCode)
+    coupon = found
+      ? evaluateCoupon(found, subtotal, now)
+      : { ok: false, reason: 'This code no longer exists' }
+  }
+  const couponDiscount = coupon?.ok ? coupon.discount : 0
+
+  // Free delivery is judged on the product subtotal, before the coupon, so applying
+  // a coupon can never suddenly add a delivery fee.
+  const delivery = deliveryFee(subtotal)
+  const amountForFreeDelivery = delivery === 0 ? 0 : FREE_DELIVERY_THRESHOLD - subtotal
+
+  // couponDiscount is never more than subtotal (see evaluateCoupon), so this is never negative.
   const payable = subtotal - couponDiscount + delivery
 
-  return { itemCount, totalMRP, discount, subtotal, couponDiscount, delivery, payable }
+  return {
+    lines,
+    itemCount,
+    totalMRP,
+    discount,
+    subtotal,
+    coupon,
+    couponDiscount,
+    delivery,
+    amountForFreeDelivery,
+    savings: discount + couponDiscount,
+    payable,
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -107,14 +166,26 @@ export const useBagStore = create<BagState>()(
       remove: (lineId) =>
         set((state) => ({ items: state.items.filter((i) => i.lineId !== lineId) })),
 
-      updateQty: (lineId, qty) =>
+      restore: (item, index) =>
         set((state) => {
-          // Going below 1 means "take it out of the bag".
-          if (qty < 1) return { items: state.items.filter((i) => i.lineId !== lineId) }
-          return {
-            items: state.items.map((i) => (i.lineId === lineId ? { ...i, qty: clampQty(qty) } : i)),
+          // If the same size/colour was added again in the meantime, merge into it.
+          if (state.items.some((i) => i.lineId === item.lineId)) {
+            return {
+              items: state.items.map((i) =>
+                i.lineId === item.lineId ? { ...i, qty: clampQty(i.qty + item.qty) } : i,
+              ),
+            }
           }
+          // Otherwise put it back where it was, so the list doesn't jump around.
+          const items = [...state.items]
+          items.splice(Math.min(index, items.length), 0, item)
+          return { items }
         }),
+
+      updateQty: (lineId, qty) =>
+        set((state) => ({
+          items: state.items.map((i) => (i.lineId === lineId ? { ...i, qty: clampQty(qty) } : i)),
+        })),
 
       changeVariant: (lineId, variant) =>
         set((state) => {
@@ -141,6 +212,10 @@ export const useBagStore = create<BagState>()(
             ),
           }
         }),
+
+      // The Coupons page checks the coupon with evaluateCoupon() before calling this.
+      applyCoupon: (code) => set({ couponCode: code }),
+      removeCoupon: () => set({ couponCode: null }),
     }),
     {
       name: 'kickback-bag', // localStorage key
@@ -155,12 +230,13 @@ export const useBagStore = create<BagState>()(
 // Hooks for components
 // ---------------------------------------------------------------------------
 
-/** All bag totals. Re-computed only when items change. */
+/** All bag totals. Re-computed only when items or the coupon change. */
 export function useBagTotals(): BagTotals {
   const items = useBagStore((s) => s.items)
+  const couponCode = useBagStore((s) => s.couponCode)
   // useMemo, not a selector that returns a new object: Zustand compares selector
   // results by reference, so returning a fresh object each time would re-render forever.
-  return useMemo(() => computeTotals(items), [items])
+  return useMemo(() => computeTotals(items, couponCode), [items, couponCode])
 }
 
 /** Number of pairs in the bag, for the header badge. Returns a number, so it is cheap to select. */

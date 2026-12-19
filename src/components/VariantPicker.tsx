@@ -5,6 +5,19 @@ type Props = {
   product: Product
   onConfirm: (variant: Variant) => void
   onClose: () => void
+  initial?: Variant // pre-selects the current choice when changing a bag line
+  confirmLabel?: string // button text once a size is picked; defaults to "Add UK 9 to bag"
+  // Where the desktop popover sits: over the bottom of a product card, or
+  // dropping down under the "Change" button on a bag line.
+  placement?: 'card' | 'below'
+}
+
+// Desktop (md:) position classes for each placement. Mobile is always a bottom sheet.
+const PLACEMENT_CLASSES = {
+  card: 'md:absolute md:inset-x-2 md:bottom-2',
+  // bottom-auto / right-auto undo the mobile sheet's bottom-10 / inset-x-0. Without them the
+  // box is pinned to both top and bottom and collapses to a thin strip.
+  below: 'md:absolute md:top-full md:right-auto md:bottom-auto md:left-0 md:mt-2 md:w-80',
 }
 
 /**
@@ -14,15 +27,25 @@ type Props = {
  * Using CSS instead of JS (no window-width checks) means no layout flash
  * and nothing to keep in sync when the screen is resized.
  */
-export function VariantPicker({ product, onConfirm, onClose }: Props) {
-  const [size, setSize] = useState<string | null>(null)
-  const [colour, setColour] = useState(product.variants.colours[0])
+export function VariantPicker({
+  product,
+  onConfirm,
+  onClose,
+  initial,
+  confirmLabel,
+  placement = 'card',
+}: Props) {
+  const [size, setSize] = useState<string | null>(initial?.size ?? null)
+  const [colour, setColour] = useState(initial?.colour ?? product.variants.colours[0])
   const titleId = useId()
-  const firstSizeRef = useRef<HTMLInputElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
 
-  // Move focus into the picker when it opens, so keyboard and screen-reader users land in it.
+  // Move focus into the picker when it opens, so keyboard and screen-reader users land in it:
+  // on the selected size if there is one, otherwise on the first size.
   useEffect(() => {
-    firstSizeRef.current?.focus()
+    const checked = formRef.current?.querySelector<HTMLInputElement>('input[name="size"]:checked')
+    const first = formRef.current?.querySelector<HTMLInputElement>('input[name="size"]')
+    ;(checked ?? first)?.focus()
   }, [])
 
   // Escape closes it, wherever focus is.
@@ -46,7 +69,7 @@ export function VariantPicker({ product, onConfirm, onClose }: Props) {
       <div
         role="dialog"
         aria-labelledby={titleId}
-        className="animate-sheet fixed inset-x-0 bottom-10 z-50 border-t-2 border-ink bg-paper p-4 shadow-[0_-4px_0_0_var(--color-ink)] md:absolute md:inset-x-2 md:bottom-2 md:border-2 md:p-3 md:shadow-hard-lg"
+        className={`animate-sheet fixed inset-x-0 bottom-10 z-50 border-t-2 border-ink bg-paper p-4 shadow-[0_-4px_0_0_var(--color-ink)] md:border-2 md:p-3 md:shadow-hard-lg ${PLACEMENT_CLASSES[placement]}`}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
@@ -66,6 +89,7 @@ export function VariantPicker({ product, onConfirm, onClose }: Props) {
         </div>
 
         <form
+          ref={formRef}
           onSubmit={(e) => {
             e.preventDefault()
             if (size) onConfirm({ size, colour })
@@ -77,10 +101,9 @@ export function VariantPicker({ product, onConfirm, onClose }: Props) {
           <fieldset className="mb-3">
             <legend className="mb-1.5 text-xs font-bold uppercase tracking-wider">Size</legend>
             <div className="grid grid-cols-3 gap-1.5">
-              {product.variants.sizes.map((s, index) => (
+              {product.variants.sizes.map((s) => (
                 <label key={s} className="cursor-pointer">
                   <input
-                    ref={index === 0 ? firstSizeRef : undefined}
                     type="radio"
                     name="size"
                     value={s}
@@ -119,7 +142,7 @@ export function VariantPicker({ product, onConfirm, onClose }: Props) {
 
           {/* Disabled until a size is chosen. The hint says why, instead of a silent grey button. */}
           <button type="submit" disabled={!size} className="btn w-full bg-tomato">
-            {size ? `Add ${size} to bag` : 'Pick a size'}
+            {size ? (confirmLabel ?? `Add ${size} to bag`) : 'Pick a size'}
           </button>
         </form>
       </div>
