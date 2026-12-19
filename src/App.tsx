@@ -3,7 +3,7 @@ import { Layout } from './components/Layout'
 import { BagPage } from './pages/BagPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { CouponsPage } from './pages/CouponsPage'
-import { PlaceholderPage } from './pages/PlaceholderPage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import { ProductListPage } from './pages/ProductListPage'
 import { SuccessPage } from './pages/SuccessPage'
 
@@ -17,7 +17,7 @@ export default function App() {
         <Route path="coupons" element={<CouponsPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
         <Route path="success" element={<SuccessPage />} />
-        <Route path="*" element={<PlaceholderPage title="Page not found" />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   )

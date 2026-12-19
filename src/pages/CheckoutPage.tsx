@@ -17,10 +17,12 @@ import {
 import { useBagStore, useBagTotals, type BagTotals } from '../store/bagStore'
 import { useCheckoutStore, useSelectedAddress } from '../store/checkoutStore'
 import { useOrderStore } from '../store/orderStore'
+import { usePageTitle } from '../lib/usePageTitle'
 
 type Status = 'idle' | 'processing'
 
 export function CheckoutPage() {
+  usePageTitle('Checkout')
   const navigate = useNavigate()
   const totals = useBagTotals() // every amount on this page comes from here
   const couponCode = useBagStore((s) => s.couponCode)

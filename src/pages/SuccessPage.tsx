@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { PriceBreakdown } from '../components/PriceBreakdown'
 import { formatPhone } from '../data/addresses'
@@ -6,17 +6,14 @@ import { formatDateTime, formatINR, formatWeekdayDate } from '../lib/format'
 import { buildReceiptText, downloadTextFile } from '../lib/receipt'
 import { useBagStore } from '../store/bagStore'
 import { useOrderStore } from '../store/orderStore'
+import { usePageTitle } from '../lib/usePageTitle'
 
 export function SuccessPage() {
   const navigate = useNavigate()
   // Read from the persisted snapshot, so a refresh still shows the order.
   const order = useOrderStore((s) => s.lastOrder)
-  const headingRef = useRef<HTMLHeadingElement>(null)
-
-  // A route change doesn't announce anything by itself, so move focus to the heading.
-  useEffect(() => {
-    headingRef.current?.focus()
-  }, [])
+  usePageTitle(order ? `Order ${order.id} confirmed` : 'Order confirmed')
+  // (Focus moves to the <h1> on arrival: Layout does that for every route.)
 
   // Nothing to show (direct visit, or after "Continue shopping"): go to the listing.
   if (!order) return <Navigate to="/" replace />
@@ -34,7 +31,7 @@ export function SuccessPage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-8 flex flex-col items-center text-center">
         <SuccessCheck />
-        <h1 ref={headingRef} tabIndex={-1} className="mt-4 t-page">
+        <h1 className="mt-4 t-page">
           Pairs secured<span className="text-tomato">.</span>
         </h1>
         <p className="mt-3 text-muted">

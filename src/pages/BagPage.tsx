@@ -7,11 +7,17 @@ import type { Variant } from '../data/products'
 import { formatINR } from '../lib/format'
 import { makeLineId, useBagStore, useBagTotals, type BagItem } from '../store/bagStore'
 import { COUPON_REMOVED_TOAST, dismissToastByKey, showToast } from '../store/toastStore'
+import { usePageTitle } from '../lib/usePageTitle'
 
 const UNDO_WINDOW_MS = 5000
 
 export function BagPage() {
   const totals = useBagTotals() // every number on this page comes from here
+  usePageTitle(
+    totals.itemCount === 0
+      ? 'Your bag is empty'
+      : `Your bag (${totals.itemCount} ${totals.itemCount === 1 ? 'pair' : 'pairs'})`,
+  )
   const couponCode = useBagStore((s) => s.couponCode)
   const items = useBagStore((s) => s.items)
   // Actions never change, so reading them once with getState() is safe and

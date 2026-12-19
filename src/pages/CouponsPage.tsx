@@ -5,8 +5,10 @@ import { COUPONS, evaluateCoupon, findCoupon, normaliseCode, type Coupon } from 
 import { formatINR } from '../lib/format'
 import { useBagStore, useBagTotals } from '../store/bagStore'
 import { showToast } from '../store/toastStore'
+import { usePageTitle } from '../lib/usePageTitle'
 
 export function CouponsPage() {
+  usePageTitle('Coupons')
   const navigate = useNavigate()
   const { subtotal } = useBagTotals() // coupons are judged on the same subtotal the bag uses
   const couponCode = useBagStore((s) => s.couponCode)

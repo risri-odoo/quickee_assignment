@@ -17,7 +17,10 @@ export function Header() {
         Free delivery over {formatINR(FREE_DELIVERY_THRESHOLD)} · 7-day returns
       </p>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3"
+      >
         <Link
           to="/"
           className="group flex min-h-11 items-center gap-2 font-display text-xl tracking-tight sm:text-2xl"
@@ -44,7 +47,7 @@ export function Header() {
             {count}
           </span>
         </Link>
-      </div>
+      </nav>
     </header>
   )
 }

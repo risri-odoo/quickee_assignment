@@ -6,10 +6,12 @@ import { discountPercent, type Product, type Variant } from '../data/products'
 import { fetchProducts } from '../lib/fakeApi'
 import { useBagStore } from '../store/bagStore'
 import { showToast } from '../store/toastStore'
+import { usePageTitle } from '../lib/usePageTitle'
 
 const SKELETON_COUNT = 8
 
 export function ProductListPage() {
+  usePageTitle('The Rack: retro sneakers')
   // null = still loading. A separate isLoading flag could get out of sync with the data.
   const [products, setProducts] = useState<Product[] | null>(null)
   const [category, setCategory] = useState<CategoryFilter>('All')
