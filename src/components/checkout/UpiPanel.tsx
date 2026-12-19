@@ -15,7 +15,7 @@ export function UpiPanel({ value, onChange }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <fieldset>
-        <legend className="mb-2 text-xs font-bold tracking-wider uppercase">Pay with an app</legend>
+        <legend className="mb-2 t-label">Pay with an app</legend>
         <div className="grid grid-cols-3 gap-2">
           {UPI_APPS.map((app) => (
             <ChoiceChip

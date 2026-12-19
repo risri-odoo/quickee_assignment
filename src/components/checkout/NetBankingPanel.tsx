@@ -28,7 +28,7 @@ export function NetBankingPanel({ value, onChange }: Props) {
       {/* Two separate radio groups (different names) that set the same value. One shared
           name would put two radios with the same value in one group, which browsers reject. */}
       <fieldset>
-        <legend className="mb-2 text-xs font-bold tracking-wider uppercase">Popular banks</legend>
+        <legend className="mb-2 t-label">Popular banks</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {POPULAR_BANK_IDS.map((id) => {
             const bank = getBankById(id)!
@@ -49,7 +49,7 @@ export function NetBankingPanel({ value, onChange }: Props) {
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-xs font-bold tracking-wider uppercase">All banks</legend>
+        <legend className="mb-2 t-label">All banks</legend>
         <label htmlFor={searchId} className="sr-only">
           Search banks
         </label>

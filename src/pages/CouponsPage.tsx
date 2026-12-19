@@ -61,24 +61,21 @@ export function CouponsPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Link
-        to="/bag"
-        className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm font-bold uppercase tracking-wider underline decoration-2 underline-offset-4"
-      >
+      <Link to="/bag" className="link mb-4 text-sm uppercase tracking-wider">
         <span aria-hidden="true">←</span> Back to bag
       </Link>
 
-      <h1 className="font-display text-4xl leading-none uppercase sm:text-5xl">
+      <h1 className="t-page">
         Coupons<span className="text-tomato">.</span>
       </h1>
       <p className="mt-2 text-muted">
-        Bag value after discounts: <strong className="text-ink">{formatINR(subtotal)}</strong>.
-        One coupon per order.
+        Bag value after discounts: <strong className="text-ink">{formatINR(subtotal)}</strong>. One
+        coupon per order.
       </p>
 
       {/* noValidate: we show our own friendly messages instead of the browser's popups. */}
       <form onSubmit={handleSubmit} noValidate className="mt-6 mb-10">
-        <label htmlFor={inputId} className="mb-1.5 block text-xs font-bold tracking-wider uppercase">
+        <label htmlFor={inputId} className="mb-1.5 block t-label">
           Have a code?
         </label>
         <div className="flex gap-2">
@@ -108,7 +105,7 @@ export function CouponsPage() {
       </form>
 
       <section aria-labelledby="available-title" className="mb-10">
-        <h2 id="available-title" className="mb-4 font-display text-xl uppercase">
+        <h2 id="available-title" className="mb-4 t-section">
           Available ({available.length})
         </h2>
         {available.length === 0 ? (
@@ -133,7 +130,7 @@ export function CouponsPage() {
 
       {unavailable.length > 0 && (
         <section aria-labelledby="unavailable-title">
-          <h2 id="unavailable-title" className="mb-4 font-display text-xl uppercase">
+          <h2 id="unavailable-title" className="mb-4 t-section">
             Unavailable ({unavailable.length})
           </h2>
           <ul className="flex flex-col gap-5">

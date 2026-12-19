@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 export function PlaceholderPage({ title }: { title: string }) {
   return (
     <div className="flex flex-col items-start gap-4 border-2 border-dashed border-ink p-8">
-      <h1 className="font-display text-3xl uppercase">{title}</h1>
+      <h1 className="t-page">{title}</h1>
       <p className="text-muted">This screen is coming in the next step.</p>
       <Link to="/" className="btn bg-tomato">
         Back to the rack

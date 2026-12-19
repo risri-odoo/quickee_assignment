@@ -26,7 +26,7 @@ export function AddressSection() {
       className="border-2 border-ink bg-paper p-4 shadow-hard"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
-        <h2 id="address-title" className="font-display text-lg uppercase">
+        <h2 id="address-title" className="t-section">
           1. Deliver to
         </h2>
         {mode === 'view' && (
@@ -34,7 +34,7 @@ export function AddressSection() {
             ref={changeRef}
             type="button"
             onClick={() => setMode('choose')}
-            className="min-h-11 px-1 text-sm font-bold uppercase underline decoration-2 underline-offset-4"
+            className="link text-sm uppercase"
             aria-label="Change delivery address"
           >
             Change
@@ -51,7 +51,7 @@ export function AddressSection() {
             {addresses.map((a) => (
               <label
                 key={a.id}
-                className="flex cursor-pointer gap-3 border-2 border-ink bg-cream p-3 has-checked:bg-paper has-checked:shadow-hard-sm has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+                className="press flex cursor-pointer gap-3 border-2 border-ink bg-cream p-3 has-checked:bg-paper has-checked:shadow-hard-sm has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
               >
                 <input
                   type="radio"
@@ -97,7 +97,9 @@ function AddressCard({ address }: { address: Address }) {
     <div className="min-w-0 text-sm">
       <p className="flex flex-wrap items-center gap-2 font-bold">
         {address.name}
-        <span className="border-2 border-ink px-1.5 text-xs uppercase">{address.label}</span>
+        <span className="stamp stamp-paper px-1.5 py-0 text-[11px] shadow-none">
+          {address.label}
+        </span>
       </p>
       <p className="mt-1">{address.line}</p>
       <p>

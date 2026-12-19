@@ -128,7 +128,7 @@ export function AddressForm({ onSave, onCancel }: Props) {
       />
 
       <div className="flex flex-col gap-1 sm:col-span-2">
-        <label htmlFor={stateId} className="text-xs font-bold tracking-wider uppercase">
+        <label htmlFor={stateId} className="t-label">
           State
         </label>
         <select

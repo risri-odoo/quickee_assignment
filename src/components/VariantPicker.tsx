@@ -73,8 +73,8 @@ export function VariantPicker({
       >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-widest text-muted">{product.brand}</p>
-            <h2 id={titleId} className="font-display text-base leading-tight">
+            <p className="t-label text-muted">{product.brand}</p>
+            <h2 id={titleId} className="t-item">
               {product.name}
             </h2>
           </div>
@@ -99,7 +99,7 @@ export function VariantPicker({
               support for free. They are visually hidden and the <span> next to them
               is styled with Tailwind's peer-checked / peer-focus-visible variants. */}
           <fieldset className="mb-3">
-            <legend className="mb-1.5 text-xs font-bold uppercase tracking-wider">Size</legend>
+            <legend className="mb-1.5 t-label">Size</legend>
             <div className="grid grid-cols-3 gap-1.5">
               {product.variants.sizes.map((s) => (
                 <label key={s} className="cursor-pointer">
@@ -111,7 +111,7 @@ export function VariantPicker({
                     onChange={() => setSize(s)}
                     className="peer sr-only"
                   />
-                  <span className="grid min-h-11 place-items-center border-2 border-ink bg-cream text-sm font-bold peer-checked:bg-ink peer-checked:text-cream peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+                  <span className="press grid min-h-11 place-items-center border-2 border-ink bg-cream text-sm font-bold peer-checked:bg-ink peer-checked:text-cream peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
                     {s}
                   </span>
                 </label>
@@ -120,7 +120,7 @@ export function VariantPicker({
           </fieldset>
 
           <fieldset className="mb-3">
-            <legend className="mb-1.5 text-xs font-bold uppercase tracking-wider">Colour</legend>
+            <legend className="mb-1.5 t-label">Colour</legend>
             <div className="flex flex-wrap gap-1.5">
               {product.variants.colours.map((c) => (
                 <label key={c} className="cursor-pointer">
@@ -132,7 +132,7 @@ export function VariantPicker({
                     onChange={() => setColour(c)}
                     className="peer sr-only"
                   />
-                  <span className="flex min-h-11 items-center border-2 border-ink bg-cream px-3 text-sm font-medium peer-checked:bg-ink peer-checked:text-cream peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+                  <span className="press flex min-h-11 items-center border-2 border-ink bg-cream px-3 text-sm font-medium peer-checked:bg-ink peer-checked:text-cream peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
                     {c}
                   </span>
                 </label>

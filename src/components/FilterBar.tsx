@@ -27,7 +27,11 @@ export function FilterBar(props: Props) {
   return (
     <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       {/* Category chips. aria-pressed tells screen readers which one is on. */}
-      <div role="group" aria-label="Filter by category" className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+      <div
+        role="group"
+        aria-label="Filter by category"
+        className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none]"
+      >
         <div className="flex w-max gap-2">
           {(['All', ...CATEGORIES] as const).map((c) => (
             <button
@@ -80,7 +84,7 @@ function SelectField(props: {
 }) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <label htmlFor={props.id} className="text-xs font-bold uppercase tracking-wider">
+      <label htmlFor={props.id} className="t-label">
         {props.label}
       </label>
       <select

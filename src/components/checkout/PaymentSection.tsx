@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type ComponentType } from 'react'
 import { formatINR } from '../../lib/format'
 import {
   COD_LIMIT,
@@ -10,6 +10,7 @@ import { CardPanel } from './CardPanel'
 import { ChoiceChip } from './ChoiceChip'
 import { NetBankingPanel } from './NetBankingPanel'
 import { UpiPanel } from './UpiPanel'
+import { BankIcon, BoltIcon, CardIcon, CashIcon } from '../icons'
 
 type Props = {
   method: PaymentMethod
@@ -21,11 +22,11 @@ type Props = {
   now: Date
 }
 
-const METHODS: { id: PaymentMethod; icon: string }[] = [
-  { id: 'upi', icon: '⚡' },
-  { id: 'card', icon: '💳' },
-  { id: 'netbanking', icon: '🏦' },
-  { id: 'cod', icon: '💵' },
+const METHODS: { id: PaymentMethod; Icon: ComponentType }[] = [
+  { id: 'upi', Icon: BoltIcon },
+  { id: 'card', Icon: CardIcon },
+  { id: 'netbanking', Icon: BankIcon },
+  { id: 'cod', Icon: CashIcon },
 ]
 
 /**
@@ -42,14 +43,14 @@ export function PaymentSection(props: Props) {
       aria-labelledby="payment-title"
       className="border-2 border-ink bg-paper p-4 shadow-hard"
     >
-      <h2 id="payment-title" className="mb-3 font-display text-lg uppercase">
+      <h2 id="payment-title" className="mb-3 t-section">
         2. Pay with
       </h2>
 
       <fieldset>
         <legend className="sr-only">Payment method</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {METHODS.map(({ id, icon }) => {
+          {METHODS.map(({ id, Icon }) => {
             const disabled = id === 'cod' && !codAvailable
             return (
               <ChoiceChip
@@ -62,9 +63,7 @@ export function PaymentSection(props: Props) {
                 describedBy={disabled ? codReasonId : undefined}
                 className="flex-col justify-center py-3 text-center"
               >
-                <span aria-hidden="true" className="text-xl">
-                  {icon}
-                </span>
+                <Icon />
                 {PAYMENT_METHOD_NAMES[id]}
               </ChoiceChip>
             )

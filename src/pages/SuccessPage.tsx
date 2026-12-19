@@ -34,11 +34,7 @@ export function SuccessPage() {
     <div className="mx-auto max-w-2xl">
       <div className="mb-8 flex flex-col items-center text-center">
         <SuccessCheck />
-        <h1
-          ref={headingRef}
-          tabIndex={-1}
-          className="mt-4 font-display text-4xl leading-none uppercase sm:text-5xl"
-        >
+        <h1 ref={headingRef} tabIndex={-1} className="mt-4 t-page">
           Pairs secured<span className="text-tomato">.</span>
         </h1>
         <p className="mt-3 text-muted">
@@ -49,8 +45,15 @@ export function SuccessPage() {
 
       <section
         aria-label="Order details"
-        className="mb-6 border-2 border-ink bg-paper p-4 shadow-hard sm:p-6"
+        className="relative mb-6 border-2 border-ink bg-paper p-4 shadow-hard sm:p-6"
       >
+        {/* Decorative rubber stamp; the "Amount paid" row below says the same in words. */}
+        <span
+          aria-hidden="true"
+          className="stamp stamp-ink animate-stamp-late absolute -top-4 right-4 px-3 py-1 text-sm"
+        >
+          {isCod ? 'Pay on delivery' : 'Paid'}
+        </span>
         <dl className="grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
           <Detail label="Order ID">
             <span className="font-mono text-base font-bold tracking-wider">{order.id}</span>
@@ -63,7 +66,7 @@ export function SuccessPage() {
           <Detail label="Payment">{order.paymentLabel}</Detail>
           <Detail label="Placed on">{formatDateTime(new Date(order.placedAt))}</Detail>
           <Detail label="Arriving by">
-            <span className="inline-block -rotate-1 border-2 border-ink bg-tomato px-2 font-bold">
+            <span className="stamp text-sm">
               {formatWeekdayDate(new Date(order.estimatedDelivery))}
             </span>
           </Detail>
@@ -74,11 +77,8 @@ export function SuccessPage() {
         </dl>
       </section>
 
-      <section
-        aria-labelledby="items-title"
-        className="mb-6 border-2 border-ink bg-paper p-4 shadow-hard sm:p-6"
-      >
-        <h2 id="items-title" className="mb-4 font-display text-lg uppercase">
+      <section aria-labelledby="items-title" className="receipt mb-8 p-4 pb-6 sm:p-6 sm:pb-8">
+        <h2 id="items-title" className="mb-4 t-section">
           {order.totals.itemCount} {order.totals.itemCount === 1 ? 'pair' : 'pairs'} on the way
         </h2>
         <ul className="mb-5 flex flex-col gap-3">
@@ -133,7 +133,7 @@ export function SuccessPage() {
 function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <dt className="text-xs font-bold tracking-wider text-muted uppercase">{label}</dt>
+      <dt className="t-label text-muted">{label}</dt>
       <dd className="mt-1">{children}</dd>
     </div>
   )

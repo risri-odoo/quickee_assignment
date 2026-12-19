@@ -15,7 +15,7 @@ export function QuantityStepper({ value, min, max, onChange, itemName }: Props) 
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
         aria-label={`Decrease quantity of ${itemName}`}
-        className="grid size-11 place-items-center border-2 border-ink bg-cream text-xl font-bold disabled:cursor-not-allowed disabled:opacity-40"
+        className="press grid size-11 place-items-center border-2 border-ink bg-cream text-xl font-bold disabled:cursor-not-allowed disabled:opacity-40"
       >
         −
       </button>
@@ -31,7 +31,7 @@ export function QuantityStepper({ value, min, max, onChange, itemName }: Props) 
         onClick={() => onChange(value + 1)}
         disabled={value >= max}
         aria-label={`Increase quantity of ${itemName}`}
-        className="grid size-11 place-items-center border-2 border-ink bg-cream text-xl font-bold disabled:cursor-not-allowed disabled:opacity-40"
+        className="press grid size-11 place-items-center border-2 border-ink bg-cream text-xl font-bold disabled:cursor-not-allowed disabled:opacity-40"
       >
         +
       </button>

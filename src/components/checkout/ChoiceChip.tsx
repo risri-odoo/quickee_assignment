@@ -19,7 +19,7 @@ type Props = {
 export function ChoiceChip(props: Props) {
   return (
     <label
-      className={`flex min-h-11 cursor-pointer items-center gap-2 border-2 border-ink bg-cream px-3 py-2 text-sm font-bold has-checked:bg-ink has-checked:text-cream has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink has-disabled:cursor-not-allowed has-disabled:opacity-50 ${props.className ?? ''}`}
+      className={`press flex min-h-11 cursor-pointer items-center gap-2 border-2 border-ink bg-cream px-3 py-2 text-sm font-bold has-checked:bg-ink has-checked:text-cream has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink has-disabled:cursor-not-allowed has-disabled:opacity-50 ${props.className ?? ''}`}
     >
       <input
         type="radio"

@@ -18,7 +18,7 @@ export function TextField({ label, value, onChange, error, adornment, className,
 
   return (
     <div className={`flex flex-col gap-1 ${className ?? ''}`}>
-      <label htmlFor={id} className="text-xs font-bold tracking-wider uppercase">
+      <label htmlFor={id} className="t-label">
         {label}
       </label>
       <div className="relative">

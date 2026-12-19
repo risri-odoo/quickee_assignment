@@ -70,10 +70,10 @@ export function BagPage() {
       <h1
         ref={headingRef}
         tabIndex={-1} // focusable from code (after a remove), not reachable with Tab
-        className="mb-6 font-display text-4xl leading-none uppercase sm:text-5xl"
+        className="mb-6 t-page"
       >
         Your bag<span className="text-tomato">.</span>{' '}
-        <span className="font-body text-base font-bold tracking-wider text-muted">
+        <span className="stamp stamp-paper ml-1 align-middle font-body">
           {totals.itemCount} {totals.itemCount === 1 ? 'pair' : 'pairs'}
         </span>
       </h1>
@@ -112,7 +112,7 @@ export function BagPage() {
       <div className="fixed inset-x-0 bottom-10 z-30 flex items-center justify-between gap-3 border-t-2 border-ink bg-paper px-4 py-2.5 lg:hidden">
         <div className="tabular-nums">
           <p className="text-lg leading-tight font-bold">{formatINR(totals.payable)}</p>
-          <a href="#price-details" className="text-xs font-bold uppercase underline">
+          <a href="#price-details" className="link text-xs uppercase">
             View price details
           </a>
         </div>
@@ -135,16 +135,12 @@ function EmptyBag({ headingRef }: { headingRef: RefObject<HTMLHeadingElement | n
         <div className="absolute -top-3 left-3 right-3 h-5 rotate-2 border-2 border-ink bg-tomato" />
         <span className="font-display text-xl">0 PAIRS</span>
       </div>
-      <h1
-        ref={headingRef}
-        tabIndex={-1}
-        className="font-display text-3xl leading-tight uppercase sm:text-4xl"
-      >
+      <h1 ref={headingRef} tabIndex={-1} className="t-page">
         Nothing in here but echoes
       </h1>
       <p className="text-muted">
-        Your bag is emptier than a shoebox on launch day. The rack is full of pairs looking for
-        new feet.
+        Your bag is emptier than a shoebox on launch day. The rack is full of pairs looking for new
+        feet.
       </p>
       <Link to="/" className="btn bg-tomato">
         Start shopping

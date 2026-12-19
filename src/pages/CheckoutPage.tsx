@@ -111,13 +111,10 @@ export function CheckoutPage() {
   return (
     // Extra bottom padding on mobile so the sticky summary bar never covers content.
     <div className="pb-40 lg:pb-0">
-      <Link
-        to="/bag"
-        className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm font-bold tracking-wider uppercase underline decoration-2 underline-offset-4"
-      >
+      <Link to="/bag" className="link mb-4 text-sm uppercase tracking-wider">
         <span aria-hidden="true">←</span> Back to bag
       </Link>
-      <h1 className="mb-6 font-display text-4xl leading-none uppercase sm:text-5xl">
+      <h1 className="mb-6 t-page">
         Checkout<span className="text-tomato">.</span>
       </h1>
 
@@ -165,8 +162,8 @@ export function CheckoutPage() {
 
         {/* Desktop: summary panel that stays in view while the form scrolls. */}
         <aside aria-label="Order summary" className="hidden lg:sticky lg:top-32 lg:block">
-          <div className="flex flex-col gap-4 border-2 border-ink bg-paper p-4 shadow-hard">
-            <h2 className="font-display text-lg uppercase">Order summary</h2>
+          <div className="receipt flex flex-col gap-4 p-4 pb-6">
+            <h2 className="t-section">Order summary</h2>
             <ItemsList totals={totals} />
             <PriceBreakdown totals={totals} couponCode={couponCode} />
             {payButton}
@@ -183,7 +180,7 @@ export function CheckoutPage() {
               {totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'} ·{' '}
               <span className="tabular-nums">{formatINR(totals.payable)}</span>
             </span>
-            <span className="text-xs font-bold tracking-wider uppercase underline">
+            <span className="t-label underline decoration-2 underline-offset-4">
               <span className="group-open:hidden">View summary</span>
               <span className="hidden group-open:inline">Hide summary</span>
             </span>

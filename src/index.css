@@ -48,6 +48,13 @@
     outline-offset: 3px;
   }
 
+  /* Headings we move focus to from code (tabIndex={-1}, e.g. after removing the last
+     bag item) are not controls, so they don't get a focus ring. Screen readers still
+     announce them; this only hides the box that would look like a bug. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
   /* Respect users who turn off animations at OS level. */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -61,6 +68,135 @@
 
 /* Small reusable pieces that would be noisy as long class strings. */
 @layer components {
+  /* ---- Type scale: four steps, used on every screen ----
+     t-page    page titles ("THE RACK.", "YOUR BAG.")
+     t-section card and section headings ("PRICE DETAILS")
+     t-item    product and coupon names
+     t-label   small uppercase labels above fields and values */
+  .t-page {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 640px) {
+    .t-page {
+      font-size: 3rem;
+    }
+  }
+  .t-section {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  @media (min-width: 640px) {
+    .t-section {
+      font-size: 1.25rem;
+    }
+  }
+  .t-item {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+  .t-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ---- Signature detail 1: the rubber stamp ----
+     Every badge in the app (discount %, best offer, address tag, delivery date,
+     PAID) is the same tilted, bordered stamp, so they read as one brand. */
+  .stamp {
+    display: inline-block;
+    border: 2px solid var(--color-ink);
+    background: var(--color-tomato);
+    color: var(--color-ink);
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-hard-sm);
+    transform: rotate(-3deg);
+  }
+  .stamp-ink {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .stamp-paper {
+    background: var(--color-paper);
+  }
+
+  /* ---- Signature detail 2: the torn-off receipt ----
+     Price summaries on Bag, Checkout and Success are receipts: no bottom border,
+     and a zigzag "torn" edge drawn by a repeating SVG instead. drop-shadow (not
+     box-shadow) makes the hard shadow follow the zigzag too. */
+  .receipt {
+    position: relative;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-bottom: 0;
+    margin-bottom: 12px; /* room for the torn edge, which hangs below the box */
+    filter: drop-shadow(4px 4px 0 var(--color-ink));
+  }
+  .receipt::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: -2px;
+    right: -2px;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 0L12 9L24 0Z' fill='%23fffdf8'/%3E%3Cpath d='M0 0L12 9L24 0' fill='none' stroke='%23141414' stroke-width='2'/%3E%3C/svg%3E")
+      repeat-x left top / 24px 10px;
+  }
+
+  /* Text links (Change, Remove, Copy, Back to bag): underlined at rest, an ink
+     "highlighter" on hover, a 1px nudge on press. ≥44px tall for touch. */
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease;
+  }
+  .link:hover {
+    background: var(--color-ink);
+    color: var(--color-cream);
+  }
+  .link:active {
+    transform: translateY(1px);
+  }
+
+  /* Chips, size options and stepper buttons: the same lift/press as .btn, without
+     a resting shadow, so a group of them doesn't look heavy. */
+  .press {
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease;
+  }
+  .press:not(:disabled, :has(:disabled)):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .press:not(:disabled, :has(:disabled)):active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+
   /* The "pressable" brutalist button: lifts on hover, sinks into its shadow on press. */
   .btn {
     display: inline-flex;
@@ -139,6 +275,48 @@
   }
 }
 
+/* Add-to-bag feedback. The bag badge bumps when the count goes up, and the card's
+   button "stamps" its Added label in. Both are switched off by the reduced-motion
+   rule above (durations become ~0). */
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.5) rotate(-10deg);
+  }
+  65% {
+    transform: scale(0.9) rotate(4deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-bump {
+  animation: bump 450ms ease-out;
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(-12deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+}
+.animate-stamp {
+  display: inline-block;
+  animation: stamp-in 320ms ease-out both;
+}
+/* The big PAID stamp on Success lands a moment after the checkmark finishes. */
+.animate-stamp-late {
+  animation: stamp-in 320ms 0.9s ease-out both;
+}
+
 /* Success checkmark: the circle's outline draws itself, then the tick.
    stroke-dasharray makes the outline one long dash; animating stroke-dashoffset
    from "fully hidden" to 0 reveals it like a pen stroke. */
@@ -164,5 +342,10 @@
   .check-mark {
     animation: none;
     stroke-dashoffset: 0;
+  }
+  .animate-bump,
+  .animate-stamp,
+  .animate-stamp-late {
+    animation: none;
   }
 }

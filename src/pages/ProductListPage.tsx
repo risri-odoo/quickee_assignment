@@ -63,7 +63,7 @@ export function ProductListPage() {
     <>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h1 className="font-display text-4xl leading-none uppercase sm:text-5xl">
+          <h1 className="t-page">
             The Rack<span className="text-tomato">.</span>
           </h1>
           <p className="mt-2 max-w-md text-muted">
@@ -71,7 +71,7 @@ export function ProductListPage() {
           </p>
         </div>
         {/* aria-live: screen readers announce the new count whenever filters change. */}
-        <p aria-live="polite" className="text-sm font-bold uppercase tracking-wider">
+        <p aria-live="polite" className="stamp stamp-paper">
           {isLoading ? 'Loading…' : `${visible.length} ${visible.length === 1 ? 'pair' : 'pairs'}`}
         </p>
       </div>
@@ -123,7 +123,7 @@ function EmptyState({ onClear }: { onClear: () => void }) {
       <p aria-hidden="true" className="text-5xl">
         👟
       </p>
-      <h2 className="font-display text-2xl uppercase">No pairs match that</h2>
+      <h2 className="t-section">No pairs match that</h2>
       <p className="max-w-sm text-muted">
         Nothing on the rack fits those filters. Try another category or brand.
       </p>

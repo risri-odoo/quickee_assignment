@@ -41,8 +41,8 @@ export function BagLineItem(props: Props) {
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
           <div className="min-w-0">
-            <p className="text-xs uppercase tracking-widest text-muted">{product.brand}</p>
-            <h2 className="font-display text-sm leading-tight sm:text-base">{product.name}</h2>
+            <p className="t-label text-muted">{product.brand}</p>
+            <h2 className="t-item">{product.name}</h2>
           </div>
           {/* Line totals come from computeTotals(); nothing is multiplied here. */}
           <p className="flex items-baseline gap-2 tabular-nums">
@@ -67,7 +67,7 @@ export function BagLineItem(props: Props) {
             aria-expanded={isPickerOpen}
             aria-haspopup="dialog"
             aria-label={`Change size or colour of ${product.name}`}
-            className="min-h-11 px-1 font-bold underline decoration-2 underline-offset-4 hover:decoration-tomato"
+            className="link text-sm"
           >
             Change
           </button>
@@ -98,7 +98,7 @@ export function BagLineItem(props: Props) {
             type="button"
             onClick={props.onRemove}
             aria-label={`Remove ${product.name} from bag`}
-            className="min-h-11 px-2 text-sm font-bold uppercase tracking-wider underline decoration-2 underline-offset-4 hover:decoration-tomato"
+            className="link text-sm uppercase tracking-wider"
           >
             Remove
           </button>

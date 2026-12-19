@@ -28,11 +28,7 @@ export function CouponCard({ coupon, result, isBest, isApplied, onApply }: Props
     <li
       className={`relative flex border-2 border-ink shadow-hard ${available ? 'bg-paper' : 'bg-cream'}`}
     >
-      {isBest && (
-        <span className="absolute -top-3 right-3 rotate-2 border-2 border-ink bg-ink px-2 py-0.5 text-xs font-bold tracking-wider text-cream uppercase">
-          ★ Best offer
-        </span>
-      )}
+      {isBest && <span className="stamp stamp-ink absolute -top-3 right-3">★ Best offer</span>}
 
       {/* Value stub. The dashed right border is the ticket's tear line. */}
       <div
@@ -53,14 +49,14 @@ export function CouponCard({ coupon, result, isBest, isApplied, onApply }: Props
             type="button"
             onClick={copyCode}
             aria-label={`Copy code ${coupon.code}`}
-            className="min-h-11 px-1 text-xs font-bold uppercase underline decoration-2 underline-offset-4"
+            className="link text-xs uppercase"
           >
             Copy
           </button>
         </div>
 
         <div>
-          <h3 className="font-display text-base leading-tight">{coupon.title}</h3>
+          <h3 className="t-item">{coupon.title}</h3>
           <p className="text-sm text-muted">{coupon.description}</p>
         </div>
 
@@ -73,7 +69,10 @@ export function CouponCard({ coupon, result, isBest, isApplied, onApply }: Props
         {/* Native <details>: expand/collapse with keyboard and screen-reader support built in. */}
         <details className="group text-sm">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 font-bold [&::-webkit-details-marker]:hidden">
-            <span aria-hidden="true" className="inline-block transition-transform group-open:rotate-90">
+            <span
+              aria-hidden="true"
+              className="inline-block transition-transform group-open:rotate-90"
+            >
               ▸
             </span>
             Terms & conditions

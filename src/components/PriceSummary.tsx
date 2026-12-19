@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { formatINR } from '../lib/format'
 import type { BagTotals } from '../store/bagStore'
 import { PriceBreakdown } from './PriceBreakdown'
+import { TicketIcon } from './icons'
 
 type Props = {
   totals: BagTotals
@@ -21,7 +22,7 @@ export function PriceSummary({ totals, couponCode, onRemoveCoupon }: Props) {
     <section
       id="price-details"
       aria-labelledby="price-details-title"
-      className="flex scroll-mt-28 flex-col gap-4 border-2 border-ink bg-paper p-4 shadow-hard"
+      className="receipt flex scroll-mt-28 flex-col gap-4 p-4 pb-6"
     >
       {/* Coupon row */}
       <div className="flex min-h-11 items-center justify-between gap-3 border-2 border-dashed border-ink px-3 py-1.5">
@@ -34,7 +35,7 @@ export function PriceSummary({ totals, couponCode, onRemoveCoupon }: Props) {
               type="button"
               onClick={onRemoveCoupon}
               aria-label={`Remove coupon ${couponCode}`}
-              className="min-h-11 px-1 text-sm font-bold uppercase underline decoration-2 underline-offset-4"
+              className="link text-sm uppercase"
             >
               Remove
             </button>
@@ -44,13 +45,15 @@ export function PriceSummary({ totals, couponCode, onRemoveCoupon }: Props) {
             to="/coupons"
             className="flex min-h-11 w-full items-center justify-between text-sm font-bold uppercase tracking-wider"
           >
-            <span>🏷 Apply coupon</span>
+            <span className="flex items-center gap-2">
+              <TicketIcon size={20} /> Apply coupon
+            </span>
             <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>
 
-      <h2 id="price-details-title" className="font-display text-lg uppercase">
+      <h2 id="price-details-title" className="t-section">
         Price details{' '}
         <span className="font-body text-sm font-bold normal-case text-muted">
           ({totals.itemCount} {totals.itemCount === 1 ? 'item' : 'items'})

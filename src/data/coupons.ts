@@ -128,8 +128,7 @@ export function evaluateCoupon(coupon: Coupon, subtotal: number, now: Date): Cou
     return { ok: false, reason: `Add ${formatINR(coupon.minOrder - subtotal)} more to unlock` }
   }
 
-  let discount =
-    coupon.type === 'flat' ? coupon.value : Math.round((subtotal * coupon.value) / 100)
+  let discount = coupon.type === 'flat' ? coupon.value : Math.round((subtotal * coupon.value) / 100)
 
   if (coupon.maxDiscount !== undefined) discount = Math.min(discount, coupon.maxDiscount)
 
