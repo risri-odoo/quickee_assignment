@@ -1,0 +1,24 @@
+import { Outlet } from 'react-router'
+import { Footer } from './Footer'
+import { Header } from './Header'
+
+// The frame shared by every screen. <Outlet /> is where the current route's page renders.
+export function Layout() {
+  return (
+    <div className="flex min-h-dvh flex-col">
+      {/* Lets keyboard users jump past the header. Hidden until it gets focus. */}
+      <a
+        href="#main"
+        className="sr-only z-60 bg-tomato px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        Skip to content
+      </a>
+      <Header />
+      {/* pb-16 leaves room for the fixed 40px footer. */}
+      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-16">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  )
+}

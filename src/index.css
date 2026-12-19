@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Every value here becomes a Tailwind utility:
+  --color-cream -> bg-cream / text-cream, --shadow-hard -> shadow-hard, etc.
+
+  Contrast notes (WCAG AA needs 4.5:1 for normal text):
+  - ink on cream ≈ 17:1, muted on cream ≈ 6.3:1  -> fine for any text
+  - ink on tomato ≈ 5.7:1                        -> so buttons use ink text on tomato
+  - tomato on cream ≈ 3.2:1                      -> too low for text, so tomato is
+    only used as a fill colour, never as text colour on cream.
+*/
+@theme {
+  --color-cream: #f5f0e8;
+  --color-paper: #fffdf8;
+  --color-tomato: #e4572e;
+  --color-ink: #141414;
+  --color-muted: #5c5650;
+
+  --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+
+  --shadow-hard: 4px 4px 0 0 var(--color-ink);
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-hard-lg: 6px 6px 0 0 var(--color-ink);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* One focus style for the whole app: thick, high-contrast, only for keyboard users. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Respect users who turn off animations at OS level. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Small reusable pieces that would be noisy as long class strings. */
+@layer components {
+  /* The "pressable" brutalist button: lifts on hover, sinks into its shadow on press. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-hard-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.875rem;
+    transition:
+      transform 120ms ease,
+      box-shadow 120ms ease;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-hard);
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-hard-sm);
+  }
+}
+
+/* Skeleton shimmer used while products "load". */
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, #e8e1d6 25%, #f3ede4 50%, #e8e1d6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* Bottom sheet slide-up on mobile. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-sheet {
+  animation: sheet-up 200ms ease-out;
+}
+@media (min-width: 768px) {
+  .animate-sheet {
+    animation: pop-in 140ms ease-out;
+  }
+}
