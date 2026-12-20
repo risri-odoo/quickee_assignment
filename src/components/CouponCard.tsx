@@ -1,6 +1,7 @@
 import type { Coupon, CouponResult } from '../data/coupons'
 import { formatINR, formatShortDate } from '../lib/format'
 import { showToast } from '../store/toastStore'
+import { LockIcon } from './icons'
 
 type Props = {
   coupon: Coupon
@@ -63,7 +64,9 @@ export function CouponCard({ coupon, result, isBest, isApplied, onApply }: Props
         {result.ok ? (
           <p className="text-sm font-bold">You save {formatINR(result.discount)}</p>
         ) : (
-          <p className="text-sm font-bold">🔒 {result.reason}</p>
+          <p className="flex items-center gap-1.5 text-sm font-bold">
+            <LockIcon size={16} /> {result.reason}
+          </p>
         )}
 
         {/* Native <details>: expand/collapse with keyboard and screen-reader support built in. */}
@@ -85,16 +88,15 @@ export function CouponCard({ coupon, result, isBest, isApplied, onApply }: Props
           </ul>
         </details>
 
-        {available && (
-          <button
-            type="button"
-            onClick={onApply}
-            disabled={isApplied}
-            className="btn self-start bg-tomato"
-          >
-            {isApplied ? '✓ Applied' : 'Apply'}
-          </button>
-        )}
+        {/* Applied is a status, not an action, so it's a stamp rather than a disabled button. */}
+        {available &&
+          (isApplied ? (
+            <p className="stamp stamp-ink mt-1 self-start px-3 py-1.5 text-sm">✓ Applied</p>
+          ) : (
+            <button type="button" onClick={onApply} className="btn self-start bg-tomato">
+              Apply
+            </button>
+          ))}
       </div>
     </li>
   )
